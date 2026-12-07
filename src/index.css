@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-pink: #ff1379;
+  --color-neon-pink-hover: #ff2a85;
+  --color-neon-cyan: #00e5ff;
+  --color-dark-bg: #050608;
+  --color-dark-surface: #0e1118;
+  
+  --font-display: 'Rajdhani', -apple-system, sans-serif;
+  --font-logo: 'Orbitron', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+:root {
+  --color-bg: #050608;
+  --color-bg-darker: #020304;
+  --color-surface: #0e1118;
+  --color-surface-hover: #151924;
+  --color-surface-border: rgba(255, 255, 255, 0.08);
+  --color-neon-pink: #ff1379;
+  --color-neon-pink-glow: rgba(255, 19, 121, 0.4);
+  --color-neon-pink-soft: rgba(255, 19, 121, 0.15);
+  --color-neon-cyan: #00e5ff;
+  --color-neon-cyan-soft: rgba(0, 229, 255, 0.15);
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c3c7d2;
+  --color-text-muted: #6b7280;
+  
+  --font-display: 'Rajdhani', -apple-system, sans-serif;
+  --font-logo: 'Orbitron', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+@layer base {
+  *, ::before, ::after {
+    box-sizing: border-box;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232834;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-pink);
+  box-shadow: 0 0 10px var(--color-neon-pink);
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Glow Effects */
+.glow-pink {
+  text-shadow: 0 0 12px rgba(255, 19, 121, 0.7), 0 0 25px rgba(255, 19, 121, 0.35);
+}
+
+.glow-pink-box {
+  box-shadow: 0 0 20px rgba(255, 19, 121, 0.3), inset 0 0 15px rgba(255, 19, 121, 0.15);
+}
+
+.glow-pink-border {
+  border-color: var(--color-neon-pink);
+  box-shadow: 0 0 15px rgba(255, 19, 121, 0.4);
+}
+
+/* Racing & Garage Styling Elements */
+.nfs-card {
+  background: linear-gradient(135deg, rgba(17, 21, 30, 0.85) 0%, rgba(10, 12, 17, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nfs-card:hover {
+  border-color: rgba(255, 19, 121, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(255, 19, 121, 0.2);
+}
+
+/* Diagonal Cut / Chamfered corners for racing aesthetic */
+.tech-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  background: rgba(255, 19, 121, 0.12);
+  border: 1px solid rgba(255, 19, 121, 0.3);
+  color: #ff3b91;
+  border-radius: 2px;
+}
+
+
+/* Reduced Motion Mode Support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

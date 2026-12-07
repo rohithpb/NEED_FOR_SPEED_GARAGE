@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+
+# Logs and local environment files
+*.log
+.env
+.env.*
+!.env.example
+
+# Raw PNG frame sequences (~923 MB; optimized assets are in public/images/)
+images/defender/
+images/La ferrari/
+images/McLaren 720S/
+images/URUS/
